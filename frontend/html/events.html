@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGAN's DOME - Browse Events</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/events.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="navbar container">
+            <div class="logo">
+                <a href="index.html">LOGAN's DOME</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html" style="color: var(--accent-color)">Events</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#login" class="btn btn-secondary nav-btn">Login / Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="events-page container">
+        
+        <div class="page-heading">
+            <h1>Browse Events</h1>
+            <p>Discover experiences curated just for you.</p>
+        </div>
+
+        <!-- Search and Filters Section -->
+        <section class="filters-container">
+            <div class="search-sort-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search events by name, location, or keyword..." class="search-input">
+                </div>
+                <div class="sort-box">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="latest">Sort By: Latest</option>
+                        <option value="popular">Sort By: Popular</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="detailed-filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Event Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="music">Music</option>
+                        <option value="arts">Arts & Culture</option>
+                        <option value="business">Business</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Date Range</label>
+                    <div class="date-inputs">
+                        <input type="date" id="dateFrom" class="date-input">
+                        <span class="date-separator">to</span>
+                        <input type="date" id="dateTo" class="date-input">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="priceRange">Max Price: $<span id="priceDisplay">500</span></label>
+                    <input type="range" id="priceRange" min="0" max="1000" step="10" value="500" class="price-slider">
+                </div>
+
+                <div class="filter-group trigger-btn-group">
+                    <button id="resetFiltersMainBtn" class="btn btn-secondary filter-btn">Reset All Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Grid Section -->
+        <section class="events-results-section">
+            <div class="results-meta" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 id="eventCountDisplay" style="color: var(--primary-color);">Loading...</h3>
+                <div id="loadingSpinner" style="display: none; font-weight: 500; align-items: center;">
+                    <span class="spinner"></span> Applying filters...
+                </div>
+            </div>
+
+            <div id="eventsGrid" class="events-grid">
+                <!-- JS Will inject content here (skeletons visually first) -->
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <h3>No Events Found</h3>
+                <p>We couldn't find any events matching your current filters. Try broadening your search.</p>
+                <button id="resetFiltersBtn" class="btn btn-secondary">Reset Filters</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <h3>LOGAN's DOME</h3>
+                    <p>Curating exceptional event experiences globally. We bring the world together.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="events.html">Upcoming Events</a></li>
+                        <li><a href="#dashboard">My Dashboard</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>Email: support@logansdome.com</li>
+                        <li>Phone: +1 (800) 555-DOME</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LOGAN's DOME. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/events.js"></script>
+</body>
+</html>

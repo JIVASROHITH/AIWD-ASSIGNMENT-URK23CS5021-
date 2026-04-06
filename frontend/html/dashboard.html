@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGAN's DOME - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="navbar container">
+            <div class="logo">
+                <a href="index.html">LOGAN's DOME</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="dashboard.html" style="color: var(--accent-color)">Dashboard</a></li>
+                    <li><a href="#logout" class="btn btn-secondary nav-btn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-page container">
+        <div class="dashboard-wrapper">
+            
+            <!-- User Profile Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="https://api.dicebear.com/7.x/initials/svg?seed=JohnDoe" alt="User Profile">
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="userNameDisplay">John Doe</h2>
+                        <p id="userEmailDisplay">john.doe@example.com</p>
+                    </div>
+                </div>
+
+                <!-- Vertical Tab Navigation -->
+                <ul class="tabs-nav">
+                    <li class="tab-link active" data-tab="my-events">
+                        <span>🏷️</span> My Events
+                    </li>
+                    <li class="tab-link" data-tab="history">
+                        <span>⌛</span> Event History
+                    </li>
+                    <li class="tab-link" data-tab="bookmarks">
+                        <span>⭐</span> Bookmarks
+                    </li>
+                    <li class="tab-link" data-tab="settings">
+                        <span>⚙️</span> Settings
+                    </li>
+                </ul>
+            </aside>
+            
+            <!-- Tab Content Area -->
+            <div class="dashboard-content">
+
+                <!-- My Events Tab -->
+                <div id="my-events" class="tab-pane active">
+                    <div class="pane-header">
+                        <h2>My Registered Events</h2>
+                    </div>
+                    
+                    <div class="dash-controls">
+                        <input type="text" id="dashSearch" placeholder="Search by event name..." class="dash-search">
+                        <select id="dashSort" class="dash-sort">
+                            <option value="upcoming">Date: Upcoming First</option>
+                            <option value="past">Date: Past First</option>
+                        </select>
+                    </div>
+
+                    <div id="registeredEventsList" class="registered-events-list">
+                        <!-- Rendered by jQuery -->
+                    </div>
+
+                    <div id="dashNoResults" class="hidden no-results">
+                        <p>No registered events match your search.</p>
+                    </div>
+                </div>
+
+                <!-- Placeholders for other tabs -->
+                <div id="history" class="tab-pane">
+                    <h2>Event History</h2>
+                    <p>No past events yet.</p>
+                </div>
+                <div id="bookmarks" class="tab-pane">
+                    <h2>Bookmarks</h2>
+                    <p>You haven't bookmarked any events.</p>
+                </div>
+                <div id="settings" class="tab-pane">
+                    <h2>Account Settings</h2>
+                    <p>Update your profile preferences here.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModalDialog" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Cancel Registration</h3>
+            <p>Are you sure you want to unregister from <strong id="modalEventName"></strong>? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelModalBtn" class="btn btn-secondary">Go Back</button>
+                <button id="confirmUnregisterBtn" class="btn delete-btn">Yes, Unregister</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

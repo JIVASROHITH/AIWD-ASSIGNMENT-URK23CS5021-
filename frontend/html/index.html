@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGAN's DOME - Event Registration</title>
+    <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="navbar container">
+            <div class="logo">
+                <a href="#home">LOGAN's DOME</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content container">
+                <h1>Elevate Your Event Experience</h1>
+                <p>The premier platform for registering and discovering world-class events, conferences, and expos.</p>
+                <div class="hero-actions">
+                    <a href="#register" class="btn btn-primary">Secure Your Spot</a>
+                    <a href="#events" class="btn btn-secondary">Explore Events</a>
+                </div>
+            </div>
+        </section> <!-- Featured Events Section (Card Layouts) -->
+        <section id="events" class="events-section container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <!-- Event Card 1 -->
+                <div class="event-card">
+                    <div class="card-image bg-blue"></div>
+                    <div class="card-content">
+                        <h3>Tech Summit 2026</h3>
+                        <p class="event-date">Oct 12-14, 2026</p>
+                        <p>Join the best and brightest minds in the global tech industry.</p>
+                        <a href="#register" class="btn btn-primary card-btn">Register Now</a>
+                    </div>
+                </div>
+                <!-- Event Card 2 -->
+                <div class="event-card">
+                    <div class="card-image bg-orange"></div>
+                    <div class="card-content">
+                        <h3>Summer Music Fest</h3>
+                        <p class="event-date">Jul 4-6, 2026</p>
+                        <p>Experience an unforgettable weekend of live music and arts.</p>
+                        <a href="#register" class="btn btn-primary card-btn">Register Now</a>
+                    </div>
+                </div>
+                <!-- Event Card 3 -->
+                <div class="event-card">
+                    <div class="card-image bg-gray"></div>
+                    <div class="card-content">
+                        <h3>Global Art Expo</h3>
+                        <p class="event-date">Nov 20-22, 2026</p>
+                        <p>Discover contemporary masterpieces from creators around the world.</p>
+                        <a href="#register" class="btn btn-primary card-btn">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="register" class="registration-section">
+            <div class="container form-container">
+                <div class="form-wrapper">
+                    <h2 class="section-title text-center">Event Registration</h2>
+                    <p class="text-center form-subtitle">Fill out the details below to reserve your tickets.</p>
+                    
+                    <form id="registrationForm" class="registration-form" action="#" method="POST" novalidate>
+                        
+                        <div class="form-group row">
+                            <div class="col">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="e.g. John Doe">
+                                <span class="error-message">Please enter your full name.</span>
+                            </div>
+                            <div class="col">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="e.g. john@example.com">
+                                <span class="error-message">Please enter a valid email address.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="e.g. (123) 456-7890">
+                            </div>
+                            <div class="col">
+                                <label for="ticketQuantity">Ticket Quantity <span class="required">*</span></label>
+                                <input type="number" id="ticketQuantity" name="ticketQuantity" min="1" max="10" required value="1">
+                                <span class="error-message">Please enter a valid quantity (1-10).</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventSelection">Event Selection <span class="required">*</span></label>
+                            <select id="eventSelection" name="eventSelection" required>
+                                <option value="" disabled selected>-- Select an Event --</option>
+                                <option value="507f1f77bcf86cd799439011">Tech Summit 2026</option>
+                                <option value="507f1f77bcf86cd799439012">Summer Music Fest</option>
+                                <option value="507f1f77bcf86cd799439013">Global Art Expo</option>
+                            </select>
+                            <span class="error-message">Please select an event.</span>
+                        </div>
+
+
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="check-text">I agree to the <a href="#">Terms and Conditions</a></span>
+                            </label>
+                            <span class="error-message">You must agree to the terms to proceed.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">Complete Registration</button>
+                        <!-- Form Submission Feedback -->
+                        <div id="formFeedback" class="form-feedback hidden">Registration successful!</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <h3>LOGAN's DOME</h3>
+                    <p>Curating exceptional event experiences globally. We bring the world together.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#events">Upcoming Events</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>Email: support@logansdome.com</li>
+                        <li>Phone: +1 (800) 555-DOME</li>
+                        <li>Address: 123 Event Skyline, NY 10001</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LOGAN's DOME. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery and Plugins -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
